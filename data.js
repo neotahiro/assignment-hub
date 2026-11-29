@@ -25,7 +25,7 @@ readings: [
   { id: "subj2", name: "EDSD 512: Fundamentals of Sustainable Development", assignments: [
     { id: "fsd-a1", module: 1, title: "Community Engagement 2026", link: "https://drive.google.com/file/d/1e6h_cu_luMan6sABGRYJ0KwEjgI8POsi/view", due: "2026-12-19", notify: "all" },
     { id: "fsd-a2", module: 2, title: "Individual Assignment: Environmental Issues in Nepal (2026)", link: "https://drive.google.com/file/d/1hzDeERv8ONANkicXdH33BdIHLaty2yzi/view", due: "2026-10-16", email: "ashish.sinha@kusoed.edu.np", done: true },
-    { id: "fsd-a3", module: 2, title: "Group Assignment: Measure ‘Social Sustainability’ Among Marginalized Communities of Nepal, Under Social Inclusion, Cohesion, Resiliency Indicators | Presentation in next class | Click here for more details.", link: "https://drive.google.com/file/d/1rNUS_tvz2_rOBH8TZELM0c14NadQl4K9/view", due: "2026-11-17", time: "17:30", notify: "all" },
+    { id: "fsd-a3", module: 2, title: "Group Assignment: Measure ‘Social Sustainability’ Among Marginalized Communities of Nepal, Under Social Inclusion, Cohesion, Resiliency Indicators | Presentation in next class | Click here for more details.", link: "https://drive.google.com/file/d/1rNUS_tvz2_rOBH8TZELM0c14NadQl4K9/view", due: "2026-11-17", time: "17:30", notify: "all", done: true },
     { id: "fsd-a4", module: 3, title: "Field Visit Reflection Assignment | Submit on Moodle | Click here for details", link: "https://drive.google.com/file/d/1XZ9quKWsrDTAQSYo9HBH4zoI-d4vBZfX/view", due: "2026-11-17", done: true },
     { id: "fsd-a5", module: 2, title: "Environmental Issues SWOT Assignment resubmission | Submit on Moodle | Click here for submission", link: "https://kusoede.edu.np/mod/assign/view.php?id=99854", due: "2026-12-07", time: "24:00" }
   ], readings: [
@@ -116,7 +116,7 @@ readings: [
   ] },
   { id: "subj5", name: "EDSD 508: Theory and Practice in Education", assignments: [
     { id: "tpe-a1", module: 1, title: "Paper Review: Creative Learning for Sustainability in a World of AI [Rohit]", link: "https://drive.google.com/file/d/15kUASWSs_fpXASePgA_ngTf2mnU1sE_g/view", due: "2026-10-27", notify: "me" },
-    { id: "tpe-a2", module: 1, title: "Journal 1: Reflective Writing (Part 1 and 2) | This is the FINAL-EST deadline | Submit on Moodle", link: "https://kusoede.edu.np/mod/assign/view.php?id=43093", due: "2026-11-22", notify: "all" },
+    { id: "tpe-a2", module: 1, title: "Journal 1: Reflective Writing (Part 1 and 2) | This is the FINAL-EST deadline | Submit on Moodle", link: "https://kusoede.edu.np/mod/assign/view.php?id=43093", due: "2026-11-22", notify: "all", done: true },
     { id: "tpe-a3", module: 1, title: "Individual Presentation: Rohit", due: "2026-12-04", notify: "me" }
   ], readings: [
     { id: "tpe-r1", module: 1, title: "Dewey, J. (1938). Experience and Education. Kappa Delta Pi.", link: "https://drive.google.com/file/d/12eonJ5Fn4MzYIu2QHdBoElxk9ry9y72N/view" },
