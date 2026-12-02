@@ -62,7 +62,8 @@ readings: [
     { id: "gcst-a2", module: 2, title: "Certificate/Final Page Snapshot Upload", due: "2026-09-30", time: "17:00", link: "https://kusoede.edu.np/mod/assign/view.php?id=62420", done: true },
     { id: "gcst-a3", module: 2, title: "Mind Map", due: "2026-10-16", time: "22:07", link: "https://kusoede.edu.np/mod/assign/view.php?id=57991", done:true },
     { id: "gcst-a4", module: 3, title: "Assignment Three: Record a video where you must be visible in the whole frame or side by side with your narration explaining why climate change is just an one tip of coupled changes, how we should act to minimise its negative consequences to humankind. The video must have three to four minutes of narration/video where you should be visible at least for 30 seconds; the rest you can add animations if you wish, but not extending five minutes in total. Share it through Google Drive or a YouTube link in Moodle.", link: "https://kusoede.edu.np/mod/assign/view.php?id=57992", due: "2026-11-16", time: "20:45", notify: "all", done: true },
-    { id: "gcst-a5", module: 3, title: "Paper Review: Identifying Effective Climate Change Education Strategies: A Systematic Rreview of the Research", link: "https://drive.google.com/file/d/1DPC5KbReFgahpnHpoNWeUmhn8kIv9VDH/view", due: "2026-11-18", time: "17:30", notify: "all", done: true }
+    { id: "gcst-a5", module: 3, title: "Paper Review: Identifying Effective Climate Change Education Strategies: A Systematic Rreview of the Research", link: "https://drive.google.com/file/d/1DPC5KbReFgahpnHpoNWeUmhn8kIv9VDH/view", due: "2026-11-18", time: "17:30", notify: "all", done: true },
+    { id: "gcst-a6", module: 5, title: "Assignment 5: Complete the given GIS project. Project 1 is compulsary for all. Project 2 is optional, there is some real data, and see how you can practice and learn more for yourself. | Submit on Moodle | Click here for details", link: "https://kusoede.edu.np/mod/assign/view.php?id=57994", due: "2026-12-21", time: "12:00", notify: "all" }
   ],
   readings: [
     { id: "gcst-r1", module: 1, title: "Sustainable Development (1987-2005) - An Oxymoron Comes of Age", link: "https://drive.google.com/file/d/1Zmt_098z7ScZWiXegy0BZetYhoJVlrFE/view" },
@@ -138,7 +139,8 @@ readings: [
     { id: "tpe-n4", module: 1, title: "Week 9 Presentation - Reflective Writing", link: "https://docs.google.com/presentation/d/1faeNqJCZ5-OP4dCli5echjBxT9xqohxz/edit" },
     { id: "tpe-n5", module: 1, title: "Week 10 Presentation - Education and Sustainable Development", link: "https://docs.google.com/presentation/d/1iBo5mZ-evJC4XqpVuw42HHBN7sVy8QSh/edit" },
     { id: "tpe-n6", module: 1, title: "Week 10 ESD Lens Review Tool (Mapping Issues)", link: "https://docs.google.com/spreadsheets/d/1kdBB4poENQvlc2z3XGYnvfIFx96vPkeU/edit" },    
-    { id: "tpe-n7", module: 1, title: "List of Academic Papers for Discussion", link: "https://docs.google.com/spreadsheets/d/1IQ6pBiIIifTz6LG0RerQAzwuWTOQnnh_/edit" }
+    { id: "tpe-n7", module: 1, title: "List of Academic Papers for Discussion", link: "https://docs.google.com/spreadsheets/d/1IQ6pBiIIifTz6LG0RerQAzwuWTOQnnh_/edit" },
+    { id: "tpe-n8", module: 1, title: "Paper Reflection template", link: "https://drive.google.com/file/d/12eonJ5Fn4MzYIu2QHdBoElxk9ry9y72N/view" }    
   ] }
 ];
 const GENERAL = [
