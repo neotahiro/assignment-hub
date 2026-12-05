@@ -1,4 +1,3 @@
-// ===== EDIT THIS FILE to add coursework, then commit & push. =====
 // Dates: "YYYY-MM-DD". Every item needs a unique id (used to remember "done").
 // module: 1-5. Leave arrays empty if nothing yet.
 const SUBJECTS = [
