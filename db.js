@@ -51,13 +51,16 @@ const Store = (() => {
 
   const events = {
     async list() { return ok(await db().from("calendar_events").select("*").order("event_date")); },
-    async add({ title, event_date, note = null, assignment_id = null }) {
+    // is_task: false = a plain calendar event; true = a personal task, tracked like an assignment
+    async add({ title, event_date, note = null, assignment_id = null, is_task = false }) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(event_date || "")) throw new Error("Date must be YYYY-MM-DD");
-      return ok(await db().from("calendar_events").insert({ title: text(title, 200, "Title"), event_date, note, assignment_id }).select().single());
+      return ok(await db().from("calendar_events").insert({ title: text(title, 200, "Title"), event_date, note, assignment_id, is_task: !!is_task }).select().single());
     },
     async update(id, patch) {
-      const p = clean(patch, ["title", "event_date", "note", "assignment_id"]);
+      const p = clean(patch, ["title", "event_date", "note", "assignment_id", "is_task"]);
       if (p.title !== undefined) p.title = text(p.title, 200, "Title");
+      if (p.event_date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(p.event_date || "")) throw new Error("Date must be YYYY-MM-DD");
+      if (p.is_task !== undefined) p.is_task = !!p.is_task;
       return ok(await db().from("calendar_events").update(p).eq("id", id).select().single());
     },
     async remove(id) { ok(await db().from("calendar_events").delete().eq("id", id)); }

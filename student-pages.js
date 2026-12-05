@@ -4,11 +4,12 @@
 // Filters: To do (not started) | Active (in progress) | Done | Overdue (not done, past due) | All.
 // Deep link: #/app/assignments/<filter>, used by the dashboard boxes.
 const ST_FILTERS = [["todo", "To do"], ["active", "Active"], ["done", "Done"], ["overdue", "Overdue"], ["all", "All"]];
-const ST_EMPTY = { todo: "Nothing left in To do.", active: "Nothing in progress right now.", done: "Nothing marked done yet.", overdue: "Nothing overdue. Nice.", all: "No assignments here." };
+const ST_EMPTY = { todo: "Nothing left in To do.", active: "Nothing in progress right now.", done: "Nothing marked done yet.", overdue: "Nothing overdue. Nice.", all: "No assignments or tasks here." };
 
 StudentPages.assignments = async (body, stale, sub) => {
-  const prog = await Store.progress.all(); if (stale()) return;
-  const all = studentItems(), cur = currentSem();
+  const [prog, events0] = await Promise.all([Store.progress.all(), Store.events.list()]); if (stale()) return;
+  let events = events0;                                   // calendar entries: the ones marked is_task show here as "Mine"
+  const cur = currentSem();
   const sems = SEMS.filter(x => hasSubjects(x.id) && x.start <= isoToday());
   let sem = cur, filter = ST_FILTERS.some(f => f[0] === sub) ? sub : "all";
   const match = {
@@ -20,10 +21,11 @@ StudentPages.assignments = async (body, stale, sub) => {
   };
   body.innerHTML = `<div class="st-bar-row"><div class="st-filters" id="st-pills"></div>`
     + (sems.length > 1 ? `<select class="st-sel" id="st-sem" aria-label="Semester">${sems.map(x => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : "")
-    + `</div><div class="st-msg" role="status" aria-live="polite"></div><div id="st-list"></div>`;
+    + `</div><div id="st-newtask" class="st-newtask"></div><div class="st-msg" role="status" aria-live="polite"></div><div id="st-list"></div>`;
   const list = body.querySelector("#st-list"), pills = body.querySelector("#st-pills");
   const draw = () => {
-    const pool = all.filter(it => it.sem === sem);
+    stRenderNewTask(body);
+    const pool = studentItems(events).filter(it => it.sem === sem);
     pills.innerHTML = ST_FILTERS.map(([k, l]) => `<button type="button" class="st-pill${k === filter ? " on" : ""}" data-filter="${k}" aria-pressed="${k === filter}">${l}<span class="st-n">${pool.filter(match[k]).length}</span></button>`).join("");
     const isDone = it => stStatus(prog, it.id) === "done" ? 1 : 0;
     const items = pool.filter(match[filter]).sort((a, b) => (filter === "all" ? isDone(a) - isDone(b) : 0) || dueAt(stEffective(a, prog)) - dueAt(stEffective(b, prog)));
@@ -40,17 +42,19 @@ StudentPages.assignments = async (body, stale, sub) => {
   if (semSel) semSel.addEventListener("change", () => { sem = Number(semSel.value); draw(); });
   stWire(body, prog, draw);
   stWireExtensions(body, prog, draw);
+  stWireTasks(body, { prog, get: () => events, set: v => { events = v; }, redraw: draw });
   draw();
 };
 
 // ---------- My Priorities ----------
 StudentPages.priorities = async (body, stale) => {
-  const prog = await Store.progress.all(); if (stale()) return;
-  const cur = currentSem(), all = studentItems().filter(it => it.sem === cur);
+  const [prog, events0] = await Promise.all([Store.progress.all(), Store.events.list()]); if (stale()) return;
+  let events = events0;
+  const cur = currentSem();
   body.innerHTML = `<p class="sub">Items you gave a priority in <a href="#/app/assignments">My Assignments</a>, most important first. Finished items drop off.</p><div class="st-msg" role="status" aria-live="polite"></div><div id="st-list"></div>`;
   const list = body.querySelector("#st-list");
   const draw = () => {
-    const open = all.filter(it => stPrio(prog, it.id) > 0 && stStatus(prog, it.id) !== "done");
+    const open = studentItems(events).filter(it => it.sem === cur).filter(it => stPrio(prog, it.id) > 0 && stStatus(prog, it.id) !== "done");
     list.innerHTML = [[3, "High"], [2, "Medium"], [1, "Low"]].map(([p, label]) => {
       const rows = open.filter(it => stPrio(prog, it.id) === p).sort((a, b) => dueAt(stEffective(a, prog)) - dueAt(stEffective(b, prog)));
       return rows.length ? `<h2>${label}</h2>` + rows.map(it => stRow(it, prog)).join("") : "";
@@ -58,14 +62,15 @@ StudentPages.priorities = async (body, stale) => {
   };
   stWire(body, prog, draw);
   stWireExtensions(body, prog, draw);
+  stWireTasks(body, { prog, get: () => events, set: v => { events = v; }, redraw: draw });
   draw();
 };
 
 // ---------- My Dashboard ----------
 StudentPages.dashboard = async (body, stale) => {
-  const [prog, notes] = await Promise.all([Store.progress.all(), Store.notes.list()]); if (stale()) return;
+  const [prog, notes, events] = await Promise.all([Store.progress.all(), Store.notes.list(), Store.events.list()]); if (stale()) return;
   const cur = currentSem(), p = Auth.profile() || {};
-  const items = studentItems().filter(it => it.sem === cur).map(it => stEffective(it, prog));   // deadlines include the student's extensions
+  const items = studentItems(events).filter(it => it.sem === cur).map(it => stEffective(it, prog));   // deadlines include the student's extensions
   const count = s => items.filter(it => stStatus(prog, it.id) === s).length;   // same set the My Assignments page lists
   const done = count("done"), doing = count("doing"), todo = count("todo");
   const overdue = items.filter(it => stOverdue(it, prog)).length;
@@ -78,7 +83,7 @@ StudentPages.dashboard = async (body, stale) => {
   body.innerHTML = `<p class="sub">Welcome back, ${esc(p.name || "student")}. ${esc(semName(cur))}.</p>
     <div class="st-stats">${stat(todo, "To do", "todo")}${stat(doing, "Active", "active")}${stat(done, "Done", "done")}${stat(overdue, "Overdue", "overdue", overdue ? "bad" : "")}</div>
     <div class="st-prog" role="img" aria-label="${pct}% of items done"><i style="width:${pct}%"></i></div>
-    <p class="m">${pct}% of ${items.length} items done</p>
+    <p class="m">${pct}% of ${items.length} items done (including your own tasks)</p>
     <h2>Needs attention</h2>${attention.slice(0, 6).map(it => stRow(it, prog, false)).join("") || '<p class="empty">Nothing overdue or due this week.</p>'}${more(attention, 6)}
     <h2>High priority</h2>${high.slice(0, 5).map(it => stRow(it, prog, false)).join("") || '<p class="empty">No high-priority items. Set some in My Assignments.</p>'}${more(high, 5)}
     <h2>Recent notes</h2>${notes.slice(0, 3).map(n => `<div class="st-card"><div class="m">${stShort(n.updated_at)}</div><div class="st-nb">${snip(n.body)}</div></div>`).join("") || '<p class="empty">No notes yet.</p>'}
@@ -87,16 +92,19 @@ StudentPages.dashboard = async (body, stale) => {
 
 // ---------- My Notes ----------
 StudentPages.notes = async (body, stale) => {
-  let notes = await Store.notes.list(); if (stale()) return;
-  const byId = new Map(studentItems().map(i => [i.id, i]));
+  const [notes0, events] = await Promise.all([Store.notes.list(), Store.events.list()]); if (stale()) return;
+  let notes = notes0;
+  const byId = new Map(studentItems(events).map(i => [i.id, i]));
   const groups = SUBJECTS.map(s => [s.name, s.assignments || []]).concat(typeof GENERAL !== "undefined" ? [["General", GENERAL]] : []);
-  const opts = groups.filter(([, a]) => a.length).map(([name, a]) => `<optgroup label="${esc(name)}">${a.map(x => `<option value="${esc(x.id)}">${esc(x.title.slice(0, 70))}</option>`).join("")}</optgroup>`).join("");
+  const mineTasks = events.filter(e => e.is_task);
+  const opts = groups.filter(([, a]) => a.length).map(([name, a]) => `<optgroup label="${esc(name)}">${a.map(x => `<option value="${esc(x.id)}">${esc(x.title.slice(0, 70))}</option>`).join("")}</optgroup>`).join("")
+    + (mineTasks.length ? `<optgroup label="My tasks">${mineTasks.map(e => `<option value="${esc("my:" + e.id)}">${esc(e.title.slice(0, 70))}</option>`).join("")}</optgroup>` : "");
   let editing = null;
   body.innerHTML = `<div class="st-card"><textarea class="st-ta" id="st-new" rows="4" maxlength="10000" placeholder="Write a note…" aria-label="New note"></textarea>
     <div class="st-row"><select class="st-sel" id="st-aid" aria-label="Link to an assignment"><option value="">Not linked to an assignment</option>${opts}</select><button type="button" class="st-btn" data-act="add">Add note</button></div></div>
     <div class="st-msg" role="status" aria-live="polite"></div><div id="st-notes"></div>`;
   const list = body.querySelector("#st-notes");
-  const label = n => { if (!n.assignment_id) return ""; const it = byId.get(n.assignment_id); return `<span class="tag">${it ? esc(it.title.slice(0, 60)) : "Removed assignment"}</span>`; };
+  const label = n => { if (!n.assignment_id) return ""; const it = byId.get(n.assignment_id); return `<span class="tag">${it ? esc(it.title.slice(0, 60)) : n.assignment_id.startsWith("my:") ? "Removed task" : "Removed assignment"}</span>`; };
   const draw = () => {
     list.innerHTML = notes.map(n => n.id === editing
       ? `<div class="st-card" data-nid="${esc(n.id)}"><textarea class="st-ta" rows="5" maxlength="10000" aria-label="Edit note">${esc(n.body)}</textarea><div class="st-row"><button type="button" class="st-btn" data-act="save">Save</button><button type="button" class="st-btn st-quiet" data-act="cancel">Cancel</button></div></div>`

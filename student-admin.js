@@ -67,7 +67,7 @@ StudentPages.admin = async (body, stale, sub) => {
     const data = profiles.map(u => {
       let d = 0, g = 0, t = 0, o = 0, x = 0;
       items.forEach(it => { const y = stateOf(it, u); y.s === "done" ? d++ : y.s === "doing" ? g++ : t++; if (y.over) o++; if (y.ext) x++; });
-      const last = [...progOf(u).values()].reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
+      const last = [...progOf(u).entries()].filter(([id]) => !id.startsWith("my:")).reduce((m, [, r]) => (r.updated_at > m ? r.updated_at : m), "");   // own tasks stay private
       return { u, d, g, t, o, x, last, pct: items.length ? Math.round(d / items.length * 100) : 0 };
     });
     const by = { name: (a, b) => nm(a.u).localeCompare(nm(b.u)), overdue: (a, b) => b.o - a.o || nm(a.u).localeCompare(nm(b.u)), progress: (a, b) => a.pct - b.pct || nm(a.u).localeCompare(nm(b.u)), active: (a, b) => b.last.localeCompare(a.last) };
@@ -103,7 +103,7 @@ StudentPages.admin = async (body, stale, sub) => {
   };
   const loadHist = async id => {
     if (hist.has(id)) return;
-    try { hist.set(id, await Store.admin.logFor(id, 15)); } catch (e) { hist.set(id, []); }
+    try { hist.set(id, (await Store.admin.logFor(id, 40)).filter(r => !r.assignment_id.startsWith("my:")).slice(0, 15)); } catch (e) { hist.set(id, []); }
     const box = body.querySelector(`[data-hist="${CSS.escape(id)}"]`); if (box && !stale()) box.innerHTML = histHtml(hist.get(id));
   };
 

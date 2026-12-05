@@ -59,7 +59,7 @@ function buildEmail({ name, r, kind, siteUrl = SITE_URL }) {
     `<p style="font-size:1.1em;margin:.6em 0"><b>${esc(head)}</b>${busiest ? `<br><span style="color:${COLORS.mute};font-size:.85em">${esc(busiest)}</span>` : ""}</p>` +
     `<table role="presentation" width="100%" cellspacing="6" cellpadding="0" style="margin:.5em -6px"><tr>${cell(n, "finished")}${cell(n ? r.onTime + "/" + n : "–", "on time")}${cell(r.due.done + "/" + r.due.total, "due items finished")}${cell(r.overdue.length, overdueCap, r.overdue.length ? COLORS.bad : COLORS.ink)}</tr></table>` +
     sections.map(([t, list, line, color]) => `<p style="margin:1.3em 0 .3em;font-weight:700;letter-spacing:.03em;color:${color(COLORS)}">${esc(t.toUpperCase())} (${list.length})</p>` +
-      list.slice(0, CAP).map(x => `<div style="margin:.35em 0;padding:.45em .8em;border-left:3px solid ${color(COLORS)};background:${COLORS.bg}">${esc(line(x))}</div>`).join("") +
+      list.slice(0, CAP).map(x => `<div style="margin:.35em 0;padding:.45em .8em;border-left:3px solid ${color(COLORS)};background:${COLORS.bg}">${x.kind === "personal" ? `<span style="background:#1d4ed8;color:#fff;font-size:.75em;font-weight:700;padding:.1em .5em;border-radius:4px;margin-right:.5em">Mine</span>` : ""}${esc(line(x))}</div>`).join("") +
       (list.length > CAP ? `<div style="color:${COLORS.mute};font-size:.85em">and ${list.length - CAP} more</div>` : "")).join("") +
     `<p style="margin:1.6em 0"><a href="${esc(link)}" style="display:inline-block;padding:.5em 1.2em;background:${COLORS.acc};color:#fff;border-radius:8px;text-decoration:none">See your full report</a></p>` +
     `<p style="color:${COLORS.mute};font-size:.85em">You can switch these emails off on the Reports page of My Hub, or reply to this email.</p></div>`;
@@ -105,18 +105,19 @@ async function run(opts = {}) {
   const today = env.TODAY_OVERRIDE || RC.todayYMD();
   const nowMs = env.TODAY_OVERRIDE ? Date.parse(today + "T07:00:00+05:45") : Date.now();
   const p = kind === "month" ? RC.shift(RC.period("month", today), -1) : RC.period("week", today);
-  const baseItems = RC.buildItems(data, p.end < today ? p.end : today);
+  const asOfDay = p.end < today ? p.end : today;
   log.log(`Report: ${kind}. Period: ${RC.label(p)}. Today (Nepal): ${today}.${TEST ? " TEST MODE: nothing is recorded." : ""}`);
 
   let profiles = await db.getAll("profiles", "select=id,email,name,email_reports&email_reports=eq.true");
   if (ONLY_ME) profiles = profiles.filter(x => (x.email || "").toLowerCase() === owner);
   const history = await db.getAll("progress_log", "select=user_id,assignment_id,new_status,changed_at");
   const extRows = await db.getAll("assignment_progress", "select=user_id,assignment_id,personal_due&personal_due=not.is.null");
+  const taskRows = await db.getAll("calendar_events", "select=id,user_id,title,event_date,is_task&is_task=eq.true");   // students' own tasks
   const already = TEST || env.FORCE === "true" ? new Set()
     : new Set((await db.getAll("period_reports", `select=user_id&period=eq.${kind}&period_start=eq.${p.start}&emailed_at=not.is.null`)).map(x => x.user_id));
 
   const by = (rows) => { const m = new Map(); rows.forEach(r => { if (!m.has(r.user_id)) m.set(r.user_id, []); m.get(r.user_id).push(r); }); return m; };
-  const logBy = by(history), extBy = by(extRows);
+  const logBy = by(history), extBy = by(extRows), taskBy = by(taskRows);
 
   const jobs = []; let skippedOff = 0, skippedNew = 0, skippedSent = 0, skippedEmpty = 0;
   for (const u of profiles) {
@@ -124,7 +125,8 @@ async function run(opts = {}) {
     if (!rows.length) { skippedNew++; continue; }                            // never used the tracker
     if (already.has(u.id)) { skippedSent++; continue; }
     const ext = new Map((extBy.get(u.id) || []).map(x => [x.assignment_id, x.personal_due]));
-    const r = RC.compute(RC.applyExtensions(baseItems, id => ext.get(id)), rows, p, nowMs);
+    const base = RC.buildItems(data, asOfDay, RC.personalItems(taskBy.get(u.id) || []));          // class items + this student's own tasks
+    const r = RC.compute(RC.applyExtensions(base, id => ext.get(id)), rows, p, nowMs);
     if (!r.done.length && !r.due.total && !r.overdue.length && !r.upcoming.length) { skippedEmpty++; continue; }
     jobs.push({ u, r, mail: buildEmail({ name: u.name, r, kind }) });
   }

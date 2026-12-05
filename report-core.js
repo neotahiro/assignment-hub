@@ -37,18 +37,27 @@
     return items.map(it => { const d = effDue(it.due, get(it.id)); return d === it.due ? it : { ...it, due: d, origDue: it.due }; });
   }
 
-  // Trackable items (assignments + readings with a due date + GENERAL) in the semester that contains ymd.
-  function buildItems(data, ymd) {
+  // Which semester a date belongs to: the latest semester that has started by then (and has subjects).
+  function pickSem(data, ymd) {
     const sems = data.SEMESTERS && data.SEMESTERS.length ? data.SEMESTERS : [{ id: 1, start: "0000-01-01" }];
     const semOf = s => s.semester || 1, has = n => data.SUBJECTS.some(s => semOf(s) === n);
     const ok = sems.filter(x => x.start <= ymd && has(x.id)).sort((a, b) => a.start.localeCompare(b.start));
-    const sem = ok.length ? ok[ok.length - 1].id : (sems.find(x => has(x.id)) || sems[0]).id;
+    return ok.length ? ok[ok.length - 1].id : (sems.find(x => has(x.id)) || sems[0]).id;
+  }
+  // A student's own tasks (calendar entries with is_task) as trackable items. Their id is "my:" + the calendar entry's id.
+  const personalItems = events => (events || []).filter(e => e.is_task).map(e => ({ id: "my:" + e.id, title: e.title, subj: "My task", kind: "personal", due: e.event_date, time: null }));
+
+  // Trackable items (assignments + readings with a due date + GENERAL) in the semester that contains ymd,
+  // plus the student's own tasks (personalItems) that fall in that same semester.
+  function buildItems(data, ymd, personal) {
+    const semOf = s => s.semester || 1, sem = pickSem(data, ymd);
     const out = [], add = (a, kind, subj) => out.push({ id: a.id, title: a.title, subj, kind, due: a.due || null, time: a.time || null });
     data.SUBJECTS.filter(s => semOf(s) === sem).forEach(s => {
       (s.assignments || []).forEach(a => add(a, "assignment", s.name));
       (s.readings || []).filter(r => r.due).forEach(r => add(r, "reading", s.name));
     });
     (data.GENERAL || []).forEach(a => add(a, "assignment", "General"));
+    (personal || []).filter(t => pickSem(data, t.due) === sem).forEach(t => out.push(t));
     return out;
   }
 
@@ -92,6 +101,6 @@
     return n ? `You finished ${n} item${n === 1 ? "" : "s"} ${when}${r.onTime === n ? ", all on time" : ""}. ${delta[0].toUpperCase() + delta.slice(1)}.` : `No items finished ${when}.`;
   }
 
-  const api = { period, shift, label, buildItems, compute, summary, effDue, applyExtensions, todayYMD, localYMD, addDays, fmtDay, fmtStamp, TZ };
+  const api = { period, shift, label, buildItems, personalItems, pickSem, compute, summary, effDue, applyExtensions, todayYMD, localYMD, addDays, fmtDay, fmtStamp, TZ };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ReportCore = api;
 })(typeof window !== "undefined" ? window : globalThis);
