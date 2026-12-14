@@ -9,7 +9,8 @@ const SUBJECTS = [
     ],
 readings: [
       { id: "pol-r1", module: 1, title: "Principles of Environmental Science - Inquiry and Applications by William P. Cunningham, Mary Ann Cunningham, Catherine M. OReilly (10th edition)", link: "https://drive.google.com/file/d/1zMizpSzkb7RxLHBkmfuA2pQr2Lg3mKT9/view" },
-      { id: "pol-r2", module: 2, title: "Elements of Ecology by Thomas M. Smith and Robert Leo Smith (9th edition)", link: "https://drive.google.com/file/d/1SwOKdGSxtxOXQqG9MdonUOEzlAwCFQ-u/view" }
+      { id: "pol-r2", module: 2, title: "Elements of Ecology by Thomas M. Smith and Robert Leo Smith (9th edition)", link: "https://drive.google.com/file/d/1SwOKdGSxtxOXQqG9MdonUOEzlAwCFQ-u/view" },
+      { id: "pol-r3", module: 4, title: "Nepal's National Biodiversity Strategy and Action Plan (NBSAP) for 2026–2030", link: "https://drive.google.com/file/d/1QFTJxKSbpHVzUbYcsJC9RevSjJiW2SGc/view" }  
 ],
     notes: [
       { id: "pol-n1", module: 1, title: "Module 1.0 Basics of Environment and its Importance", link: "https://docs.google.com/presentation/d/1LeBKo2KLYQ7hDLOb7kjO5xE5otVqq3_q/edit" },
