@@ -55,7 +55,8 @@ readings: [
     { id: "fsd-n4", module: 1, title: "Community Engagement General Implementation Directives", link: "https://docs.google.com/document/d/1hIQpVbFYvbi1jqSU8hSf1JplTqv_i1Tq/edit" },
     { id: "fsd-n5", module: 1, title: "Community Engagement Report Format", link: "https://drive.google.com/file/d/1CljLSKVJOncarWzXQeZyUAgK9Kmwlosm/view" },    
     { id: "fsd-n6", module: 2, title: "Individual Assignment: Environmental Issues in Nepal (2026)", link: "https://drive.google.com/file/d/1hzDeERv8ONANkicXdH33BdIHLaty2yzi/view" },
-    { id: "fsd-n7", module: 2, title: "Module 2, Week 6 Social Sustainability", link: "https://drive.google.com/file/d/16aOxcJrtvo4yhmAGEB-W8ZV70I2THZNV/view" }    
+    { id: "fsd-n7", module: 2, title: "Module 2, Week 6 Social Sustainability", link: "https://drive.google.com/file/d/16aOxcJrtvo4yhmAGEB-W8ZV70I2THZNV/view" },
+    { id: "fsd-n8", module: 4, title: "Module 4 Week12 Euity continued", link: "https://drive.google.com/file/d/1J1K8SaoVg_2PKENgjNr5OCRrX0HAX6YN/view" }    
   ] },
 { id: "subj3", name: "EDSD 516: Global Change and Sustainable Technology",
   assignments: [
