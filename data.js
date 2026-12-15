@@ -47,7 +47,8 @@ readings: [
     { id: "fsd-r15", module: 3, title: "Widok, A. (2009). Social sustainability: Theories, concepts, practicability (pp. 43–50). Shaker Verlag." },
     { id: "fsd-r16", module: 3, title: "World Bank. (2021). The fiscal policy for sustainable development Nepal (Executive summary and Chapter 4, pp. 53–64)." },
     { id: "fsd-r17", module: 3, title: "Younis, F., & Chaudhary, M. A. (2017). Sustainable development: Economic, social, and environmental sustainability in Asian economies. Munich Personal RePEc Archive, 98–108." },
-    { id: "fsd-r18", module: 3, title: "3 Ps of Sustainability. (n.d.). [Video]. YouTube.", link: "https://youtu.be/vNNo_fSISyI?si=wddSOG-u_XfSv_4O" }   
+    { id: "fsd-r18", module: 3, title: "3 Ps of Sustainability. (n.d.). [Video]. YouTube.", link: "https://youtu.be/vNNo_fSISyI?si=wddSOG-u_XfSv_4O" },
+    { id: "fsd-r19", module: 4, title: "Mind the Gap: Inequalities in Nepal - Country Inequality Report 2026", link: "https://drive.google.com/file/d/1MxOrXICxlPnzWjd_bx-iqUTKSPBUG0U5/view" }   
   ], notes: [
     { id: "fsd-n1", module: 1, title: "Module 0 and 1, Week 1-3 Complete Lectures Slides", link: "https://drive.google.com/file/d/1XrbfI4friEV9r65EVqeO_IyEPUa5U_Dk/view" },
     { id: "fsd-n2", module: 2, title: "Module 2, Week 4 Three Pillars", link: "https://drive.google.com/file/d/1bhnHLn1yc_vUEoe1RaRy_srAcRAuYTfH/view" },
