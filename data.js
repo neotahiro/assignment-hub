@@ -19,7 +19,9 @@ readings: [
       { id: "pol-n3", module: 1, title: "Module 1.2 Community Ecology", link: "https://drive.google.com/file/d/1W1fGDrDZaAS7ezNGdE99yzRWrFEkK1K_/view" },
       { id: "pol-n4", module: 1, title: "Module 1.3 Ecological Interactions", link: "https://drive.google.com/file/d/1m_DzABMLI4y7RaQj5thlvieKa1urFMNm/view" },
       { id: "pol-n5", module: 1, title: "Module 1.4 Ecological Balance and Determinants", link: "https://drive.google.com/file/d/1cPo61u9jKtT_NT7n4HtogRThqD83aF40/view" },
-      { id: "pol-n6", module: 2, title: "Module 2.3 Ecosystem Services", link: "https://drive.google.com/file/d/1ZmG5jFZoGiaakE1Rhfh5upD9QCjAXwX4/view" }      
+      { id: "pol-n6", module: 2, title: "Module 2.3 Ecosystem Services", link: "https://drive.google.com/file/d/1ZmG5jFZoGiaakE1Rhfh5upD9QCjAXwX4/view" },
+      { id: "pol-n7", module: 2, title: "Module 4.1 Environment facets, biodiveristy", link: "https://drive.google.com/file/d/1Hba10sb2NYS0gX3_WavHSVYj3azbASI2/view" },
+      { id: "pol-n8", module: 2, title: "Module 4.2 Biodiversity of Nepal", link: "https://drive.google.com/file/d/1Qggt7zl_B7vzVqcZPk_5FdKJhDpwq2kV/view" }
     ]
   },
   { id: "subj2", name: "EDSD 512: Fundamentals of Sustainable Development", assignments: [
