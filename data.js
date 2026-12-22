@@ -99,7 +99,7 @@ readings: [
       { id: "soc-a7", module: 4, title: "Reading Work for next class: WHAT ARE SOCIAL MOVEMENTS? (page 4-5 from the book in this link)", link: "https://drive.google.com/file/d/11k4vKHAzSs-EUxkZot-HVrab8fBG241p/view", due: "2026-11-26", notify: "all", done: true },
       { id: "soc-a8", module: 3, title: "Individual Presentation: Prasan Rai", due: "2026-12-03", notify: "all", done: true },
       { id: "soc-a9", module: 3, title: "Individual Presentation: Anshu Pandey, Sapana Chaudhary", due: "2026-12-10", notify: "all", done: true },
-      { id: "soc-a10", module: 4, title: "Assignment 4: Develop and submit a coherent research paper on sustainable development, utilizing knowledge from sociological theories and local wisdom traditions in 3500-5000 words.", due: "2026-12-27", notify: "all" }  
+      { id: "soc-a10", module: 4, title: "Assignment 4: Develop and submit a coherent research paper on sustainable development, utilizing knowledge from sociological theories and local wisdom traditions in 3500-5000 words.", due: "2027-01-02", notify: "all" }
 ], notes: [
       { id: "soc-n1", module: 2, title: "Symbolic Interactionism", link: "https://docs.google.com/presentation/d/1DC8uugo1vI2Mg02Ry3icznllOvoA4B-K/edit" },
       { id: "soc-n2", module: 2, title: "Weber Sociological Thinking", link: "https://docs.google.com/presentation/d/1R71jjDUvF2zcivdGJxkif8lRlRR24fV2/edit" },
