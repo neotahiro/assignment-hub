@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hub editor</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a href="./" class="brand">Assignment Hub</a><nav><a href="./">← Back to the hub</a></nav><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">Dark</button></header>
+<main>
+<h1>Add to the hub</h1>
+<p class="sub">Fill in the form, check the preview, then publish.</p>
+
+<section class="st-card" id="connect">
+  <form id="connect-form">
+    <label class="ed-f">GitHub access key
+      <input class="st-in" type="password" id="key" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <label class="st-check"><input type="checkbox" id="remember"> Keep the key on this device (only on your own phone or computer)</label>
+    <button class="st-btn" type="submit">Connect</button>
+  </form>
+</section>
+
+<form id="form" class="st-card" hidden>
+  <label class="ed-f">Type
+    <select class="st-in" id="type"><option value="assignments">Assignment</option><option value="readings">Reading material</option><option value="notes">Lecture note</option></select></label>
+  <label class="ed-f">Course <select class="st-in" id="course"></select></label>
+  <label class="ed-f" id="f-module">Module <select class="st-in" id="module"></select></label>
+  <label class="ed-f">Title <input class="st-in" id="title" maxlength="1000"></label>
+  <label class="ed-f">Instructions (optional) <textarea class="st-ta" id="text" rows="5" maxlength="5000"></textarea></label>
+  <label class="ed-f">Link (optional) <input class="st-in" id="link" inputmode="url" placeholder="https://…"></label>
+  <div id="f-due" class="ed-two">
+    <label class="ed-f">Due date (optional) <input class="st-in" type="date" id="due"></label>
+    <label class="ed-f">Time (optional, end of day if empty) <input class="st-in" type="time" id="time"></label>
+  </div>
+  <label class="ed-f" id="f-email">Submit by email to (optional) <input class="st-in" type="email" id="email"></label>
+  <label class="st-check" id="f-notify"><input type="checkbox" id="notify"> Send deadline reminder emails to the whole class</label>
+  <h2>Preview</h2>
+  <div id="preview"></div>
+  <div class="st-row"><button class="st-btn" type="submit" id="publish">Publish</button><button class="st-btn st-quiet" type="button" id="disconnect">Forget key</button></div>
+</form>
+<div class="st-msg" id="msg" role="status" aria-live="polite"></div>
+</main>
+<script src="editor-core.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

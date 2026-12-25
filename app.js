@@ -27,17 +27,18 @@ function heatStyle(a) {
   const t = Math.min(1, Math.max(0, 1 - (dueAt(a) - new Date()) / 36e5 / 336));
   return `style="background:color-mix(in srgb, var(--bad) ${Math.round(4 + 18 * t)}%, var(--card));border-left-color:color-mix(in srgb, var(--bad) ${Math.round(15 + 85 * t)}%, var(--line))"`;
 }
+const instr = x => x.text ? `<div class="instr">${esc(x.text)}</div>` : "";
 function assignmentRow(a, subjName, heat = false) {
   const rd = a.kind === "reading", st = status(a);
   const cls = rd && st === "missed" ? "past" : st, dim = cls === "submitted" || cls === "closed" || cls === "past" ? " dim" : "";
   const title = a.link ? `<a class="t" data-kind="${rd ? "reading" : "assignment"}" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : `<span class="t">${esc(a.title)}</span>`;
   const mail = a.email ? ` <a class="mail" data-kind="email" data-title="${esc(a.title.slice(0, 80))}" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(a.email)}" target="_blank" rel="noopener" title="Email ${esc(a.email)}" aria-label="Email this assignment">✉ Email</a>` : "";
   return `<div class="item ${cls}${dim}" ${heat ? heatStyle(a) : ""}>
-    <span>${rd ? '<span class="tag">Reading</span>' : ""}${title}${mail}<br><span class="m">${subjName ? esc(subjName) + " · " : ""}${dueLabel(a)}</span></span></div>`;
+    <span>${rd ? '<span class="tag">Reading</span>' : ""}${title}${mail}${instr(a)}${a.text ? "" : "<br>"}<span class="m">${subjName ? esc(subjName) + " · " : ""}${dueLabel(a)}</span></span></div>`;
 }
 function linkRow(x) {
   const title = x.link ? `<a class="t" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : `<span class="t">${esc(x.title)}</span>`;
-  return `<div class="item">${title}</div>`;
+  return `<div class="item"><span>${title}${instr(x)}</span></div>`;
 }
 
 // ---- Semesters ----
@@ -145,7 +146,7 @@ function subjectPage(id) {
     const up = A.filter(a => status(a) === "upcoming").length;
     const sec = (label, items, fn) => `<h3>${label}</h3>${items.length ? items.map(fn).join("") : '<p class="empty">None yet</p>'}`;
     html += `<details data-mod="${m}" ${m === openMod ? "open" : ""}><summary>Module ${m}<span class="m">${up ? up + " upcoming" : ""}</span></summary>
-      <div class="body">${sec("Assignments", A, a => assignmentRow(a, ""))}${sec("Reading list", R, r => r.due ? assignmentRow({ ...r, kind: "reading" }, "") : linkRow(r))}${sec("Lecture notes", N, x => `<a class="link" href="${esc(x.link)}" target="_blank" rel="noopener">📄 ${esc(x.title)}</a>`)}</div></details>`;
+      <div class="body">${sec("Assignments", A, a => assignmentRow(a, ""))}${sec("Reading list", R, r => r.due ? assignmentRow({ ...r, kind: "reading" }, "") : linkRow(r))}${sec("Lecture notes", N, x => `<a class="link" href="${esc(x.link)}" target="_blank" rel="noopener">📄 ${esc(x.title)}</a>${instr(x)}`)}</div></details>`;
   }
   $app.innerHTML = html;
   $app.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) sessionStorageSet("open-" + id, d.dataset.mod); }));

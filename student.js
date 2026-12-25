@@ -85,7 +85,7 @@ function stRow(it, prog, controls = true) {
   }
   const noteTxt = mine && it.note ? " · " + esc(it.note.length > 60 ? it.note.slice(0, 59) + "…" : it.note) : "";
   return `<div class="item st-item p${p}${s === "done" ? " st-done" : stOverdue(it, prog) ? " st-over" : ""}" data-id="${esc(it.id)}" data-orig="${esc(orig || "")}" data-eid="${esc(it.eventId || "")}">`
-    + `<span class="st-main">${rd ? '<span class="tag">Reading</span>' : ""}${mine ? '<span class="tag mine">Mine</span>' : ""}${it.origDue ? '<span class="tag ext">Extended</span>' : ""}${title}<br><span class="m">${esc(it.subj)} · ${when}${noteTxt}</span>${ext}</span>${ctl}</div>`;
+    + `<span class="st-main">${rd ? '<span class="tag">Reading</span>' : ""}${mine ? '<span class="tag mine">Mine</span>' : ""}${it.origDue ? '<span class="tag ext">Extended</span>' : ""}${title}${instr(it)}${it.text ? "" : "<br>"}<span class="m">${esc(it.subj)} · ${when}${noteTxt}</span>${ext}</span>${ctl}</div>`;
 }
 
 let stFlashTimer;

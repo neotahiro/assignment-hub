@@ -168,3 +168,10 @@ h2#st-day-title{border-left:4px solid var(--acc);padding-left:.6rem}
 .st-newtask{margin-bottom:.8rem}
 .st-extform .st-in[data-x="ttitle"],.st-extform .st-in[data-x="tnote"]{width:100%;max-width:30rem;display:block}
 @media(max-width:560px){.st-chip.mine.over{background:var(--bad)}.st-chip.mine.done{background:var(--line-strong)}.st-legend .st-chip.mine{background:var(--evt);color:var(--on-evt)}}
+
+/* Instructions under a title, and the editor page */
+.instr{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;font-weight:400;margin:.25rem 0}
+.ed-f{display:block;font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.ed-f .st-in,.ed-f .st-ta{display:block;margin-top:.2rem;font-weight:400}
+.ed-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 .75rem}
+[hidden]{display:none!important}
