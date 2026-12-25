@@ -160,7 +160,8 @@ const GENERAL = [
 ];
 const NOTICES = [
   { id: "n1", date: "2026-10-24", title: "Regular online class resumes", text: "Regular online class resumes from Tuesday, October 27.", on: "2026-10-27" },
-  { id: "n2", date: "2026-10-24", title: "Physical classes: Nov 2-6", text: "Physical classes will be held from Monday, Nov 2 to Friday, Nov 6.\nSession 1: 10:00 am - 12:30 pm\nBreak: 12:30 pm - 1:30 pm\nSession 2: 1:30 pm - 4:00 pm", on: "2026-11-02", until: "2026-11-06", link: "https://docs.google.com/spreadsheets/d/1fGV9O6pGidDKvVu4W3HHls-7v8XAxobK/edit" }
+  { id: "n2", date: "2026-10-24", title: "Physical classes: Nov 2-6", text: "Physical classes will be held from Monday, Nov 2 to Friday, Nov 6.\nSession 1: 10:00 am - 12:30 pm\nBreak: 12:30 pm - 1:30 pm\nSession 2: 1:30 pm - 4:00 pm", on: "2026-11-02", until: "2026-11-06", link: "https://docs.google.com/spreadsheets/d/1fGV9O6pGidDKvVu4W3HHls-7v8XAxobK/edit" },
+  { id: "n3", title: "Exam Routine - Semester I", text: "EDSD 510: Ecology and Environment - Jan 4, 5\nEDSD 512: Fundamentals of Sustainable Development - Jan 6, 7\nHOLIDAY: Jan 8, 9\nEDSD 517: Global Change and Sustainable Technology - Jan 10, 11\nEDSD 518: Sociology and Local Cosmology in Sustainable Development - Jan 12, 13\nHOLIDAY: Jan 14-17\nEDUC 508: Theory and Practice in Education - Jan 18, 19", date: "2026-12-25", until: "2027-01-19", pin: true, urgent: true }
 ];
 const MODULE_COUNT = 5;
 const PICTURES_URL = "https://script.google.com/a/macros/kusoed.edu.np/s/AKfycby3BDeeO7D6uA3xtPrV_taEdqGaWS2vmJbaMYa8kDYiM8_kbUscvylGvCvYn3aYmPX1/exec";
