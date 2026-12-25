@@ -42,21 +42,32 @@ function fillChoices() {
   if (!$("module").options.length) for (let i = 1; i <= data.MODULE_COUNT; i++) $("module").add(new Option("Module " + i, i));
 }
 
-const FIELDS = ["title", "text", "link", "due", "time", "email"];
-const listNow = () => { const c = $("course").value; return (c === "general" ? data.GENERAL : data.SUBJECTS.find(s => s.id === c)[$("type").value]) || []; };
-const classByDefault = () => $("course").value !== "general";
+const FIELDS = ["title", "text", "link", "due", "time", "email", "date", "on", "until"];
+const isNotice = () => $("type").value === "notices";
+const today = () => new Date().toLocaleDateString("en-CA");
+const listNow = () => { if (isNotice()) return data.NOTICES; const c = $("course").value; return (c === "general" ? data.GENERAL : data.SUBJECTS.find(s => s.id === c)[$("type").value]) || []; };
+const classByDefault = () => isNotice() || $("course").value !== "general";
 const wholeClass = e => e.notify === undefined ? classByDefault() : String(e.notify).trim().toLowerCase() === "all";
 
 // Show only the fields that make sense for the chosen type and course.
 function shape() {
-  const general = $("course").value === "general", editing = mode === "edit";
-  [...$("type").options].forEach(o => { o.disabled = general && o.value !== "assignments"; });
+  const general = !isNotice() && $("course").value === "general", editing = mode === "edit";
+  [...$("type").options].forEach(o => { o.disabled = general && (o.value === "readings" || o.value === "notes"); });
   if (general) $("type").value = "assignments";
   const type = $("type").value;
-  $("f-module").hidden = general;
-  $("f-due").hidden = type === "notes";
+  $("f-course").hidden = isNotice();
+  $("f-module").hidden = general || isNotice();
+  $("f-notice").hidden = !isNotice();
+  $("f-due").hidden = type === "notes" || isNotice();
   $("f-email").hidden = type !== "assignments";
   $("f-notify").hidden = type === "notes";
+  $("text-label").textContent = isNotice() ? "Details (optional)" : "Instructions (optional)";
+  $("notify-label").textContent = isNotice() ? "Who gets the notice email?" : "Who gets reminder emails?";
+  const me = $("notify").value === "me";
+  $("notify-hint").hidden = type === "notes";
+  $("notify-hint").textContent = isNotice()
+    ? (me ? "Only the email is limited to you. The notice still shows on the hub for everyone." : $("urgent").checked ? "Urgent emails go out when you run “Send urgent notices now” on GitHub." : "")
+    : !$("due").value ? "No due date, so no reminder emails." : me ? "Only the emails are limited to you. The item still shows on the hub for everyone." : "";
   $("f-entry").hidden = !editing;
   $("fields").hidden = editing && !original;
   $("f-done").hidden = !(editing && original && original.done === true);
@@ -72,7 +83,10 @@ function fill(e) {
     if (![...$("module").options].some(o => o.value === String(e.module))) $("module").add(new Option("Module " + e.module, e.module));
     $("module").value = e.module;
   }
-  $("notify").checked = e ? wholeClass(e) : classByDefault();
+  $("notify").value = (e ? wholeClass(e) : classByDefault()) ? "all" : "me";
+  if (!e) $("date").value = today();
+  $("pin").checked = !!(e && e.pin);
+  $("urgent").checked = !!(e && e.urgent);
   $("done").checked = !!(e && e.done === true);
   dirty = false;
 }
@@ -81,7 +95,7 @@ function listEntries() {
   const items = listNow();
   $("entry").replaceChildren(new Option(items.length ? "Choose one…" : "Nothing here yet", ""), ...items.map((x, i) => {
     const title = x.title.length > 70 ? x.title.slice(0, 69) + "…" : x.title;
-    return new Option((x.module ? "M" + x.module + " · " : "") + title + (x.due ? " · due " + x.due : ""), i);
+    return new Option((x.module ? "M" + x.module + " · " : "") + title + (x.due ? " · due " + x.due : isNotice() && x.date ? " · " + x.date : ""), i);
   }).reverse());                                                       // newest first
 }
 
@@ -90,16 +104,23 @@ function read() {
   const type = $("type").value, general = $("course").value === "general", v = id => $(id).value.trim();
   const e = mode === "edit" && original ? { ...original } : {};
   const set = (k, value) => { if (value) e[k] = value; else delete e[k]; };
-  if (!general) e.module = Number($("module").value);
+  if (!general && !isNotice()) e.module = Number($("module").value);
   set("title", v("title"));
   set("text", v("text"));
   set("link", v("link"));
-  if (type !== "notes") {
+  const all = $("notify").value === "all";
+  const audience = () => {                                          // keep what was there unless the choice changed
+    if (mode === "edit" && original) { if (all !== wholeClass(original)) set("notify", all === classByDefault() ? "" : all ? "all" : "me"); }
+    else if ((e.due || isNotice()) && all !== classByDefault()) e.notify = all ? "all" : "me";
+  };
+  if (isNotice()) {
+    ["date", "on", "until"].forEach(k => set(k, v(k)));
+    set("pin", $("pin").checked); set("urgent", $("urgent").checked);
+    audience();
+  } else if (type !== "notes") {
     set("due", v("due"));
     set("time", v("due") && v("time").slice(0, 5));
-    const all = $("notify").checked;
-    if (mode === "edit" && original) { if (all !== wholeClass(original)) set("notify", all === classByDefault() ? "" : all ? "all" : "me"); }
-    else if (e.due && all !== classByDefault()) e.notify = all ? "all" : "me";   // only written when it differs from the usual
+    audience();
   }
   if (type === "assignments") set("email", v("email"));
   if (mode === "edit" && original && original.done === true && !$("done").checked) delete e.done;
@@ -109,6 +130,8 @@ function read() {
 function problem(e) {
   if (!e.title) return "Write a title first.";
   if (e.link && !/^https?:\/\/\S+$/i.test(e.link)) return "The link should start with https:// and have no spaces.";
+  if (!$("f-notice").hidden && ["date", "on", "until"].some(k => $(k).validity.badInput)) return "One of the dates is incomplete.";
+  if (!$("f-notice").hidden && e.until && e.date && e.until < e.date) return "“Keep showing until” is before “Show from”.";
   if (!$("f-due").hidden && ($("due").validity.badInput || $("time").validity.badInput)) return "The date or time is incomplete.";
   if (!$("f-due").hidden && $("time").value && !$("due").value) return "You set a time but no date.";
   if (!$("f-email").hidden && !$("email").validity.valid) return "Check the email address.";
@@ -125,7 +148,9 @@ function preview() {
   line("instr", e.text);
   const due = e.due && $("type").value !== "notes" ? "Due " + new Date(e.due + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" })
     + (e.time && e.time !== "24:00" ? ", " + new Date("2000-01-01T" + e.time).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "") : "";
-  line("m", [course && course.textContent, e.module && "Module " + e.module, due].filter(Boolean).join(" · "));
+  const meta = isNotice() ? [e.urgent && "Urgent", e.pin && "Pinned", e.date && "Shows from " + e.date, e.on && "Event on " + e.on, e.until && "Until " + e.until]
+    : [course && course.textContent, e.module && "Module " + e.module, due];
+  line("m", meta.filter(Boolean).join(" · "));
   line("m", e.link);
   line("m", e.email && "Email: " + e.email);
   item.append(main); box.replaceChildren(item);
@@ -184,7 +209,7 @@ function save() {
   if (bad) return say(bad, true);
   if (editing && JSON.stringify(entry) === JSON.stringify(was)) return say("Nothing has changed.");
   const course = $("course").value, list = $("type").value, name = "“" + entry.title.slice(0, 60) + "”";
-  if (entry.due && list !== "notes" && (!editing || entry.due !== was.due) && entry.due < new Date().toLocaleDateString("en-CA") && !confirm("The due date is in the past. Save anyway?")) return;
+  if (entry.due && list !== "notes" && (!editing || entry.due !== was.due) && entry.due < today() && !confirm("The due date is in the past. Save anyway?")) return;
   return run(editing ? "Saving…" : "Publishing…", async () => {
     const done = await commit(source => {
       if (editing) return EditorCore.changeEntry(source, course, list, was, entry);
@@ -217,7 +242,7 @@ function choose(id) {
     if (id !== "entry") listEntries();
     original = $("entry").value === "" ? null : listNow()[Number($("entry").value)];
     fill(original);
-  } else if (id === "course") $("notify").checked = classByDefault();
+  } else if (id !== "entry") { shape(); $("notify").value = classByDefault() ? "all" : "me"; }
   say(""); refresh();
 }
 

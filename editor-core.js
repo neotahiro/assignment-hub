@@ -32,6 +32,7 @@
   };
   // [open, close] positions of the list the new entry belongs in.
   function findList(src, m, courseId, list) {
+    if (list === "notices") { const o = topArray(m, "NOTICES"); return [o, closing(m, o)]; }
     if (courseId === "general") { const o = topArray(m, "GENERAL"); return [o, closing(m, o)]; }
     const start = topArray(m, "SUBJECTS"), end = closing(m, start);
     for (let i = start + 1; i < end; i++) {
@@ -54,11 +55,16 @@
     throw new Error("Couldn't find that course in data.js");
   }
 
-  const listOf = (data, courseId, list) => courseId === "general" ? data.GENERAL : data.SUBJECTS.find(s => s.id === courseId)[list];
+  const listOf = (data, courseId, list) => list === "notices" ? data.NOTICES : courseId === "general" ? data.GENERAL : data.SUBJECTS.find(s => s.id === courseId)[list];
 
   // New id such as "fsd-a8": same prefix as the course already uses, one above the highest number.
   // Scans the whole file, including the list of removed ids, so a number is never used twice.
   function nextId(data, courseId, list, src) {
+    if (list === "notices") {          // only real notice ids and the removed list: lecture notes also contain "-n5"
+      const removed = (/^\/\/ Removed ids.*$/m.exec(src) || [""])[0];
+      const used = data.NOTICES.map(n => n.id).concat(removed.split(/[\s,:]+/));
+      return "n" + (used.reduce((n, id) => { const hit = /^n(\d+)$/.exec(id || ""); return hit ? Math.max(n, Number(hit[1])) : n; }, 0) + 1);
+    }
     const letter = { assignments: "a", readings: "r", notes: "n" }[list];
     const course = courseId === "general" ? null : data.SUBJECTS.find(s => s.id === courseId);
     const own = course ? ["assignments", "readings", "notes"].flatMap(k => course[k] || []) : data.GENERAL;

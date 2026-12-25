@@ -29,20 +29,31 @@
 <form id="form" class="st-card" hidden novalidate>
   <div class="st-filters ed-modes"><button type="button" class="st-pill on" data-mode="add" aria-pressed="true">Add new</button><button type="button" class="st-pill" data-mode="edit" aria-pressed="false">Edit or delete</button></div>
   <label class="ed-f">Type
-    <select class="st-in" id="type"><option value="assignments">Assignment</option><option value="readings">Reading material</option><option value="notes">Lecture note</option></select></label>
-  <label class="ed-f">Course <select class="st-in" id="course"></select></label>
+    <select class="st-in" id="type"><option value="assignments">Assignment</option><option value="readings">Reading material</option><option value="notes">Lecture note</option><option value="notices">Notice</option></select></label>
+  <label class="ed-f" id="f-course">Course <select class="st-in" id="course"></select></label>
   <label class="ed-f" id="f-entry" hidden>Which one? <select class="st-in" id="entry"></select></label>
   <div id="fields">
   <label class="ed-f" id="f-module">Module <select class="st-in" id="module"></select></label>
   <label class="ed-f">Title <textarea class="st-ta" id="title" rows="3" maxlength="3000"></textarea></label>
-  <label class="ed-f">Instructions (optional) <textarea class="st-ta" id="text" rows="5" maxlength="5000"></textarea></label>
+  <label class="ed-f"><span id="text-label">Instructions (optional)</span> <textarea class="st-ta" id="text" rows="5" maxlength="5000"></textarea></label>
   <label class="ed-f">Link (optional) <input class="st-in" id="link" inputmode="url" placeholder="https://…"></label>
+  <div id="f-notice">
+    <div class="ed-two">
+      <label class="ed-f">Show from <input class="st-in" type="date" id="date"></label>
+      <label class="ed-f">Event date (optional) <input class="st-in" type="date" id="on"></label>
+      <label class="ed-f">Keep showing until (optional) <input class="st-in" type="date" id="until"></label>
+    </div>
+    <label class="st-check"><input type="checkbox" id="pin"> Pin to the top</label>
+    <label class="st-check"><input type="checkbox" id="urgent"> Urgent (pops up once for each visitor)</label>
+  </div>
   <div id="f-due" class="ed-two">
     <label class="ed-f">Due date (optional) <input class="st-in" type="date" id="due"></label>
     <label class="ed-f">Time (optional, end of day if empty) <input class="st-in" type="time" id="time"></label>
   </div>
   <label class="ed-f" id="f-email">Submit by email to (optional) <input class="st-in" type="email" id="email"></label>
-  <label class="st-check" id="f-notify"><input type="checkbox" id="notify"> Send deadline reminder emails to the whole class</label>
+  <label class="ed-f" id="f-notify"><span id="notify-label">Who gets reminder emails?</span>
+    <select class="st-in" id="notify"><option value="all">Everyone (the whole class)</option><option value="me">Only me</option></select></label>
+  <p class="m" id="notify-hint"></p>
   <label class="st-check" id="f-done" hidden><input type="checkbox" id="done"> Shown as submitted for the whole class (stops reminders). Untick to remove.</label>
   <h2>Preview</h2>
   <div id="preview"></div>

@@ -167,7 +167,18 @@ document.addEventListener("click", e => {
   track("click-" + (a.dataset.kind || (a.classList.contains("link") ? "note" : "reading")) + "-s" + viewSem, (a.dataset.title || a.textContent).trim().slice(0, 100), true);
 });
 
+// A floating "+" to the editor, shown only to the signed-in admin. Publishing still needs the GitHub key.
+function adminButton() {
+  const old = document.getElementById("add-fab");
+  if (!(Auth.available && Auth.isAdmin())) { if (old) old.remove(); return; }
+  if (old) return;
+  const a = document.createElement("a");
+  a.id = "add-fab"; a.className = "fab"; a.href = "editor.html"; a.textContent = "+";
+  a.title = "Add or edit"; a.setAttribute("aria-label", "Add or edit");
+  document.body.appendChild(a);
+}
 function route() {
+  adminButton();
   const h = location.hash.replace(/^#\/?/, "");
   const ms = h.match(/^subject\/(.+)$/), mm = h.match(/^semester\/(\d+)$/);
   const cur = currentSem();
