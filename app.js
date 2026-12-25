@@ -63,12 +63,23 @@ const posted = n => !n.date || n.date <= isoToday();
 const isActive = n => posted(n) && (!(n.until || n.on) || (n.until || n.on) >= isoToday());   // no until/on = stays until you set one
 const byNewest = (a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.date || "").localeCompare(a.date || "");
 function noticeCard(n, full) {
-  const long = !full && (n.text || "").length > 220, l = /^https?:\/\//i.test(n.link || "") ? n.link : "";
+  const l = /^https?:\/\//i.test(n.link || "") ? n.link : "";
   return `<div class="notice${n.urgent ? " urgent" : ""}${full && !isActive(n) ? " old" : ""}">
     <div class="nt">${n.pin ? "📌 " : ""}${esc(n.title)}${n.urgent ? ' <span class="tag bad">Urgent</span>' : ""}</div>
-    ${n.text ? `<p class="ntx${long ? " clamp" : ""}">${esc(n.text)}</p>` : ""}
-    <div class="m">${n.date ? "Posted " + fmt(n.date) : ""}${n.on ? " · For " + fmt(n.on) : ""}${l ? ` · <a data-kind="notice" data-title="${esc(n.title)}" href="${esc(l)}" target="_blank" rel="noopener">Open details →</a>` : ""}${long ? ' · <a href="#/notices">Read all</a>' : ""}</div></div>`;
+    ${n.text ? `<p class="ntx${full ? "" : " clamp"}">${esc(n.text)}</p>${full ? "" : '<button type="button" class="st-link nmore" aria-expanded="false" hidden>Read more</button>'}` : ""}
+    <div class="m">${n.date ? "Posted " + fmt(n.date) : ""}${n.on ? " · For " + fmt(n.on) : ""}${l ? ` · <a data-kind="notice" data-title="${esc(n.title)}" href="${esc(l)}" target="_blank" rel="noopener">Open details →</a>` : ""}</div></div>`;
 }
+// "Read more" appears only where the text really runs past 8 lines on this screen.
+function fitNotices() {
+  document.querySelectorAll(".ntx.clamp").forEach(p => { const b = p.nextElementSibling; if (b) b.hidden = p.scrollHeight <= p.clientHeight + 1; });
+}
+addEventListener("resize", fitNotices);
+if (document.fonts) document.fonts.ready.then(fitNotices);                // the web font can change where lines wrap
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".nmore"); if (!b) return;
+  const open = !b.previousElementSibling.classList.toggle("clamp");
+  b.textContent = open ? "Show less" : "Read more"; b.setAttribute("aria-expanded", String(open));
+});
 function noticeBanner() {
   const act = NOTICE_LIST.filter(isActive).sort(byNewest);
   if (!act.length) return "";
@@ -92,13 +103,16 @@ function urgentPopup() {
     const o = document.createElement("div"); o.className = "ov"; o.setAttribute("role", "alertdialog"); o.setAttribute("aria-label", "Urgent notice");
     o.innerHTML = `<div class="pop">${noticeCard(n)}${reduce ? "" : '<div class="bar"><i></i></div>'}<button class="btn" type="button">Close</button></div>`;
     document.body.appendChild(o);
-    const bar = o.querySelector(".bar i"), pop = o.querySelector(".pop"); let left = 5000, t0, timer;
+    const bar = o.querySelector(".bar i"), pop = o.querySelector(".pop"), shut = o.querySelector(".btn"), more = o.querySelector(".nmore"); let left = 5000, t0, timer, held = false;
+    fitNotices();
     const close = () => { clearTimeout(timer); o.remove(); next(); };
-    const run = () => { t0 = Date.now(); if (bar) { bar.style.transition = `width ${left}ms linear`; bar.style.width = "0%"; } timer = setTimeout(close, left); };
-    const pause = () => { clearTimeout(timer); left -= Date.now() - t0; if (bar) { bar.style.transition = "none"; bar.style.width = Math.max(0, left / 50) + "%"; } };
-    o.querySelector("button").onclick = close;
+    const run = () => { if (held) return; t0 = Date.now(); if (bar) { bar.style.transition = `width ${left}ms linear`; bar.style.width = "0%"; } timer = setTimeout(close, left); };
+    const pause = () => { if (held) return; clearTimeout(timer); left -= Date.now() - t0; if (bar) { bar.style.transition = "none"; bar.style.width = Math.max(0, left / 50) + "%"; } };
+    shut.onclick = close;
+    // Opening the full text stops the countdown for good: the reader closes it when finished.
+    if (more) more.addEventListener("click", () => { held = true; clearTimeout(timer); const track = o.querySelector(".bar"); if (track) track.remove(); });
     if (!reduce) { ["mouseenter", "touchstart"].forEach(ev => pop.addEventListener(ev, pause)); ["mouseleave", "touchend"].forEach(ev => pop.addEventListener(ev, () => { if (left > 0) run(); })); setTimeout(run, 30); }
-    o.querySelector("button").focus();
+    shut.focus();
   };
   next();
 }
@@ -122,6 +136,7 @@ function dashboard() {
       const p = upcoming.filter(a => a.sid === s.id).length;
       return `<a class="subj" href="#/subject/${s.id}"><b>${esc(s.name)}</b><span class="m">${p} upcoming</span></a>`;
     }).join("")}</div>`;
+  fitNotices();
 }
 
 function semesterPage(n) {
