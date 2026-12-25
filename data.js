@@ -128,7 +128,7 @@ readings: [
     { id: "soc-r20", module: 4, title: "Environmental Justice in Nepal - Origins, Struggles, and Prospects (Edited by Jonathan K London, Jagannath Adhikari, and Thomas Robertson) (2025)", link: "https://drive.google.com/file/d/19TrCM6uYdlHHkoQaH6CJPG23DOmASTfJ/view" }    
   ] },
   { id: "subj5", name: "EDSD 508: Theory and Practice in Education", assignments: [
-    { id: "tpe-a1", module: 1, title: "Paper Review: Creative Learning for Sustainability in a World of AI [Rohit]", link: "https://drive.google.com/file/d/15kUASWSs_fpXASePgA_ngTf2mnU1sE_g/view", due: "2026-10-27", notify: "me" },
+    { id: "tpe-a1", module: 1, title: "Paper Review: Creative Learning for Sustainability in a World of AI [Rohit]", link: "https://drive.google.com/file/d/15kUASWSs_fpXASePgA_ngTf2mnU1sE_g/view", due: "2026-12-28", notify: "me", text: "Please ignore if you see this.", time: "20:30" },
     { id: "tpe-a2", module: 1, title: "Journal 1: Reflective Writing (Part 1 and 2) | This is the FINAL-EST deadline | Submit on Moodle", link: "https://kusoede.edu.np/mod/assign/view.php?id=43093", due: "2026-11-22", notify: "all", done: true },
     { id: "tpe-a3", module: 1, title: "Individual Presentation: Rohit", due: "2026-12-04", notify: "all", done: true },
     { id: "tpe-a4", module: 1, title: "Individual Presentation: Asmita Parajuli, Bibek Koirala, Bimal BK, Reeya Pradhan, Sapana Chaudhary", due: "2026-12-18", notify: "all", done: true }    
