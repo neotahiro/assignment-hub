@@ -8,13 +8,14 @@
 <title>Hub editor</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editor.css">
 <script src="theme.js"></script>
 </head>
 <body>
 <header class="top"><a href="./" class="brand">Assignment Hub</a><nav><a href="./">← Back to the hub</a></nav><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">Dark</button></header>
 <main>
-<h1>Add to the hub</h1>
-<p class="sub">Fill in the form, check the preview, then publish.</p>
+<h1>Hub editor</h1>
+<p class="sub">Add something new, or change what's already there.</p>
 
 <section class="st-card" id="connect">
   <form id="connect-form">
@@ -25,12 +26,15 @@
   </form>
 </section>
 
-<form id="form" class="st-card" hidden>
+<form id="form" class="st-card" hidden novalidate>
+  <div class="st-filters ed-modes"><button type="button" class="st-pill on" data-mode="add" aria-pressed="true">Add new</button><button type="button" class="st-pill" data-mode="edit" aria-pressed="false">Edit or delete</button></div>
   <label class="ed-f">Type
     <select class="st-in" id="type"><option value="assignments">Assignment</option><option value="readings">Reading material</option><option value="notes">Lecture note</option></select></label>
   <label class="ed-f">Course <select class="st-in" id="course"></select></label>
+  <label class="ed-f" id="f-entry" hidden>Which one? <select class="st-in" id="entry"></select></label>
+  <div id="fields">
   <label class="ed-f" id="f-module">Module <select class="st-in" id="module"></select></label>
-  <label class="ed-f">Title <input class="st-in" id="title" maxlength="1000"></label>
+  <label class="ed-f">Title <textarea class="st-ta" id="title" rows="3" maxlength="3000"></textarea></label>
   <label class="ed-f">Instructions (optional) <textarea class="st-ta" id="text" rows="5" maxlength="5000"></textarea></label>
   <label class="ed-f">Link (optional) <input class="st-in" id="link" inputmode="url" placeholder="https://…"></label>
   <div id="f-due" class="ed-two">
@@ -39,9 +43,12 @@
   </div>
   <label class="ed-f" id="f-email">Submit by email to (optional) <input class="st-in" type="email" id="email"></label>
   <label class="st-check" id="f-notify"><input type="checkbox" id="notify"> Send deadline reminder emails to the whole class</label>
+  <label class="st-check" id="f-done" hidden><input type="checkbox" id="done"> Shown as submitted for the whole class (stops reminders). Untick to remove.</label>
   <h2>Preview</h2>
   <div id="preview"></div>
-  <div class="st-row"><button class="st-btn" type="submit" id="publish">Publish</button><button class="st-btn st-quiet" type="button" id="disconnect">Forget key</button></div>
+  <div class="st-row"><button class="st-btn" type="submit" id="publish">Publish</button><button class="st-btn st-quiet ed-del" type="button" id="delete" hidden>Delete</button></div>
+  </div>
+  <p><button class="st-link" type="button" id="disconnect">Forget key</button></p>
 </form>
 <div class="st-msg" id="msg" role="status" aria-live="polite"></div>
 </main>
