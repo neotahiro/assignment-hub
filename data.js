@@ -22,7 +22,8 @@ readings: [
       { id: "pol-n6", module: 2, title: "Module 2.3 Ecosystem Services", link: "https://drive.google.com/file/d/1ZmG5jFZoGiaakE1Rhfh5upD9QCjAXwX4/view" },
       { id: "pol-n7", module: 4, title: "Module 4.1 Environment facets, biodiveristy", link: "https://drive.google.com/file/d/1Hba10sb2NYS0gX3_WavHSVYj3azbASI2/view" },
       { id: "pol-n8", module: 4, title: "Module 4.2 Biodiversity of Nepal", link: "https://drive.google.com/file/d/1Qggt7zl_B7vzVqcZPk_5FdKJhDpwq2kV/view" },
-      { id: "pol-n9", module: 3, title: "Module 3: Biogeochemical Cycles", link: "https://drive.google.com/file/d/1lREmGpjaNqr4nkA0UAh1I-nG7SiHOxk_/view?usp=sharing" }
+      { id: "pol-n9", module: 3, title: "Module 3: Biogeochemical Cycles", link: "https://drive.google.com/file/d/1lREmGpjaNqr4nkA0UAh1I-nG7SiHOxk_/view?usp=sharing" },
+      { id: "pol-n10", module: 2, title: "Module 2.1: Ecosystems attributes", link: "https://drive.google.com/file/d/1EvqXXIgpfrIa2YnbkyY5UlIu1EhLXFki/view" }
     ]
   },
   { id: "subj2", name: "EDSD 512: Fundamentals of Sustainable Development", assignments: [
