@@ -156,7 +156,7 @@ readings: [
     { id: "tpe-n5", module: 1, title: "Week 10 Presentation - Education and Sustainable Development", link: "https://docs.google.com/presentation/d/1iBo5mZ-evJC4XqpVuw42HHBN7sVy8QSh/edit" },
     { id: "tpe-n6", module: 1, title: "Week 10 ESD Lens Review Tool (Mapping Issues)", link: "https://docs.google.com/spreadsheets/d/1kdBB4poENQvlc2z3XGYnvfIFx96vPkeU/edit" },    
     { id: "tpe-n7", module: 1, title: "List of Academic Papers for Discussion", link: "https://docs.google.com/spreadsheets/d/1IQ6pBiIIifTz6LG0RerQAzwuWTOQnnh_/edit" },
-    { id: "tpe-n8", module: 1, title: "Paper Reflection template", link: "https://drive.google.com/file/d/12eonJ5Fn4MzYIu2QHdBoElxk9ry9y72N/view" }    
+    { id: "tpe-n8", module: 1, title: "Paper Reflection template", link: "https://docs.google.com/document/d/1WsjgnW8nTOkoTXtQVaYZsThj1Dn3RKHE/edit" }    
   ] }
 ];
 const GENERAL = [
