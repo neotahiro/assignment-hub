@@ -26,7 +26,8 @@ readings: [
       { id: "pol-n9", module: 4, title: "Module 4.1 Environment facets, biodiveristy", link: "https://drive.google.com/file/d/1Hba10sb2NYS0gX3_WavHSVYj3azbASI2/view" },
       { id: "pol-n10", module: 4, title: "Module 4.2 Biodiversity of Nepal", link: "https://drive.google.com/file/d/1Qggt7zl_B7vzVqcZPk_5FdKJhDpwq2kV/view" },
       { id: "pol-n11", module: 3, title: "Module 3: Biogeochemical Cycles", link: "https://drive.google.com/file/d/1lREmGpjaNqr4nkA0UAh1I-nG7SiHOxk_/view" },
-      { id: "pol-n12", module: 5, title: "Module 5.1 - Environmental Challenges (Pollution)", link: "https://drive.google.com/file/d/18quBHGEa2vYgodaz433yroTjtDJ5CY5k/view" }
+      { id: "pol-n12", module: 5, title: "Module 5.1 - Environmental Challenges (Pollution)", link: "https://drive.google.com/file/d/18quBHGEa2vYgodaz433yroTjtDJ5CY5k/view" },
+      { id: "pol-n13", module: 5, title: "Module 5.2 - Environmental Challenges (Other Challenges)", link: "https://drive.google.com/file/d/1mAjFeAtEx7mPbTe3NGC1BafLZdnqm9uS/view" }
     ]
   },
   { id: "subj2", name: "EDSD 512: Fundamentals of Sustainable Development", assignments: [
